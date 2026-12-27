@@ -1,6 +1,8 @@
 using System.Text.Json.Serialization;
+using Campaign.Web.Services;
 using Microsoft.EntityFrameworkCore;
 using Notification.Shared.Data;
+using Notification.Shared.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,9 @@ builder.Services.AddControllersWithViews()
 
 builder.Services.AddDbContext<NotificationDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+
+builder.Services.Configure<RabbitMqOptions>(builder.Configuration.GetSection(RabbitMqOptions.SectionName));
+builder.Services.AddSingleton<NotificationPublisher>();
 
 var app = builder.Build();
 
